@@ -1,0 +1,522 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hassan Effect - Wikipedia</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #fff;
+    color: #202122;
+    font-family: Arial, sans-serif;
+}
+
+/* Header */
+
+header {
+    display: flex;
+    align-items: center;
+    padding: 15px 30px;
+    border-bottom: 1px solid #a2a9b1;
+    gap: 20px;
+}
+
+.logo {
+    font-family: Georgia, serif;
+    font-size: 29px;
+    color: #202122;
+}
+
+.logo small {
+    display: block;
+    font-size: 13px;
+    font-style: italic;
+}
+
+.search {
+    margin-left: auto;
+    padding: 10px;
+    width: 300px;
+    border: 1px solid #a2a9b1;
+    font-size: 15px;
+}
+
+.header-links {
+    color: #0645ad;
+    font-size: 14px;
+}
+
+/* Main layout */
+
+.layout {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: 35px;
+    padding: 25px 30px;
+}
+
+/* Sidebar */
+
+.sidebar {
+    border-right: 1px solid #eaecf0;
+    padding-right: 15px;
+    font-size: 14px;
+}
+
+.sidebar h3 {
+    font-weight: normal;
+    border-bottom: 1px solid #c8ccd1;
+    padding-bottom: 5px;
+}
+
+.sidebar a {
+    display: block;
+    color: #0645ad;
+    text-decoration: none;
+    margin: 12px 0;
+}
+
+/* Article */
+
+.article {
+    max-width: 1100px;
+    font-family: Georgia, serif;
+}
+
+.tabs {
+    font-family: Arial, sans-serif;
+    border-bottom: 1px solid #a2a9b1;
+    padding: 10px 0;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+.tabs span {
+    margin-right: 22px;
+    color: #0645ad;
+}
+
+.tabs .active {
+    color: #202122;
+    border-bottom: 3px solid #202122;
+    padding-bottom: 10px;
+}
+
+h1 {
+    font-size: 40px;
+    font-weight: normal;
+    border-bottom: 1px solid #a2a9b1;
+    padding-bottom: 8px;
+    margin-bottom: 25px;
+}
+
+h2 {
+    font-size: 26px;
+    font-weight: normal;
+    border-bottom: 1px solid #a2a9b1;
+    padding-bottom: 5px;
+    margin-top: 30px;
+}
+
+h3 {
+    font-size: 20px;
+}
+
+p, li {
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+a {
+    color: #0645ad;
+}
+
+/* Highlight */
+
+mark {
+    background: #fff2a8;
+    padding: 1px 4px;
+}
+
+/* Infobox */
+
+.infobox {
+    float: right;
+    width: 270px;
+    border: 1px solid #a2a9b1;
+    background: #f8f9fa;
+    margin: 0 0 20px 25px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.infobox-title {
+    background: #eaecf0;
+    font-size: 21px;
+    font-weight: bold;
+    padding: 12px;
+}
+
+.infobox-content {
+    padding: 15px;
+}
+
+.infobox table {
+    width: 100%;
+    text-align: left;
+    border-spacing: 8px;
+}
+
+.infobox td:first-child {
+    font-weight: bold;
+}
+
+/* Contents */
+
+.contents {
+    display: inline-block;
+    background: #f8f9fa;
+    border: 1px solid #a2a9b1;
+    padding: 12px 25px;
+    min-width: 270px;
+    font-family: Arial, sans-serif;
+    margin: 15px 0;
+}
+
+.contents-title {
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.contents ol {
+    padding-left: 25px;
+    margin: 0;
+}
+
+.contents li {
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.contents a {
+    text-decoration: none;
+}
+
+footer {
+    border-top: 1px solid #a2a9b1;
+    margin-top: 40px;
+    padding: 20px;
+    font-size: 13px;
+    color: #54595d;
+    font-family: Arial, sans-serif;
+}
+
+/* Mobile */
+
+@media (max-width: 750px) {
+    header {
+        flex-wrap: wrap;
+        padding: 12px;
+    }
+
+    .search {
+        width: 100%;
+        margin: 0;
+    }
+
+    .layout {
+        display: block;
+        padding: 15px;
+    }
+
+    .sidebar {
+        display: none;
+    }
+
+    h1 {
+        font-size: 34px;
+    }
+
+    .infobox {
+        float: none;
+        width: 100%;
+        margin: 15px 0;
+    }
+
+    p, li {
+        font-size: 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        WIKIPEDIA
+        <small>The Free Encyclopedia</small>
+    </div>
+
+    <input class="search" type="search"
+    placeholder="Search Wikipedia">
+
+    <div class="header-links">
+        Create account &nbsp; Log in
+    </div>
+</header>
+
+<div class="layout">
+
+<!-- Sidebar -->
+
+<aside class="sidebar">
+    <h3>Navigation</h3>
+    <a href="#">Main page</a>
+    <a href="#">Contents</a>
+    <a href="#">Current events</a>
+    <a href="#">Random article</a>
+    <a href="#">About Wikipedia</a>
+
+    <h3>Tools</h3>
+    <a href="#">What links here</a>
+    <a href="#">Related changes</a>
+    <a href="#">Special pages</a>
+    <a href="#">Permanent link</a>
+    <a href="#">Page information</a>
+</aside>
+
+<!-- Article -->
+
+<main class="article">
+
+<div class="tabs">
+    <span class="active">Article</span>
+    <span>Talk</span>
+    <span style="float:right">Read &nbsp; Edit &nbsp; View history</span>
+</div>
+
+<h1>Hassan Effect</h1>
+
+<!-- Infobox -->
+
+<div class="infobox">
+
+    <div class="infobox-title">
+        Hassan Effect
+    </div>
+
+    <div class="infobox-content">
+
+        <div style="font-size:65px; padding:10px;">
+            📖
+        </div>
+
+        <table>
+            <tr>
+                <td>Type</td>
+                <td>Linguistic phenomenon</td>
+            </tr>
+
+            <tr>
+                <td>Origin</td>
+                <td>Internet culture</td>
+            </tr>
+
+            <tr>
+                <td>Associated with</td>
+                <td>Hassan</td>
+            </tr>
+
+            <tr>
+                <td>Primary effect</td>
+                <td>Grammar deterioration</td>
+            </tr>
+
+            <tr>
+                <td>Spread</td>
+                <td>Social interaction</td>
+            </tr>
+
+            <tr>
+                <td>Status</td>
+                <td>Unofficial term</td>
+            </tr>
+        </table>
+
+    </div>
+</div>
+
+<h2 id="definition">What is Hassan Effect?</h2>
+
+<p>
+The <mark><b>Hassan Effect</b></mark> is an unofficial
+linguistic phenomenon in which someone, especially
+someone close to Hassan, starts making deliberate
+and stupid grammar and spelling mistakes influenced
+by Hassan's bad English.
+</p>
+
+<p>
+The phenomenon is generally associated with people
+who spend considerable time communicating with
+Hassan. Over time, they may begin adopting his
+unusual vocabulary, questionable sentence structures
+and unconventional spelling habits.
+</p>
+
+<!-- Contents -->
+
+<div class="contents">
+    <div class="contents-title">
+        Contents
+    </div>
+
+    <ol>
+        <li><a href="#definition">What is Hassan Effect?</a></li>
+        <li><a href="#origin">Origin and development</a></li>
+        <li><a href="#characteristics">Characteristics</a></li>
+        <li><a href="#spread">How it spreads</a></li>
+        <li><a href="#examples">Examples</a></li>
+        <li><a href="#prevention">Can it be reversed?</a></li>
+        <li><a href="#conclusion">Conclusion</a></li>
+    </ol>
+</div>
+
+<h2 id="origin">Origin and development</h2>
+
+<p>
+The term Hassan Effect originates from the observation
+that language habits can spread between individuals
+through frequent communication. In this particular
+case, Hassan is considered the central figure responsible
+for the unusual development of grammar and spelling
+among his social circle.
+</p>
+
+<p>
+Initially, the mistakes may appear as occasional jokes
+or intentional imitations. However, repeated exposure
+can lead other individuals to adopt similar expressions
+and sentence structures. What begins as harmless
+mockery can eventually become a shared communication
+style.
+</p>
+
+<h2 id="characteristics">Characteristics</h2>
+
+<p>
+Several characteristics are commonly associated with
+the Hassan Effect. These include unusual spelling,
+questionable grammar, inconsistent punctuation and
+the deliberate construction of sentences that appear
+to challenge the basic principles of English.
+</p>
+
+<ul>
+    <li><b>Grammar deterioration:</b> Ordinary sentences
+    become unnecessarily complicated or incorrect.</li>
+
+    <li><b>Spelling irregularities:</b> Familiar words
+    suddenly acquire unfamiliar spellings.</li>
+
+    <li><b>Intentional mistakes:</b> Individuals
+    knowingly reproduce incorrect expressions.</li>
+
+    <li><b>Social influence:</b> Other people begin
+    copying the same linguistic habits.</li>
+
+    <li><b>Unintentional continuation:</b> Some users
+    may eventually reproduce these mistakes without
+    noticing them.</li>
+</ul>
+
+<h2 id="spread">How it spreads</h2>
+
+<p>
+The Hassan Effect is primarily transmitted through
+repeated social interaction. Group chats, online
+conversations, gaming sessions and everyday discussions
+provide opportunities for individuals to observe and
+imitate Hassan's distinctive communication style.
+</p>
+
+<p>
+The phenomenon can spread particularly quickly when
+multiple members of a group participate. Once a
+particular grammatical mistake becomes an inside joke,
+other members may begin using it simply to maintain
+the group's shared humour.
+</p>
+
+<h2 id="examples">Examples</h2>
+
+<p>
+Typical examples of the Hassan Effect include the
+intentional misuse of common English expressions,
+incorrect sentence construction and spelling mistakes
+that are repeated for comedic purposes.
+</p>
+
+<p>
+For instance, an individual who normally communicates
+using standard English might deliberately change their
+writing style when speaking with Hassan or other
+members of the affected group.
+</p>
+
+<h2 id="prevention">Can it be reversed?</h2>
+
+<p>
+The Hassan Effect is generally considered reversible.
+Individuals can return to conventional English usage
+by becoming more conscious of their writing habits
+and practising correct grammar and spelling.
+</p>
+
+<p>
+However, complete recovery may be complicated by
+the continued influence of Hassan, particularly when
+the affected individual remains in frequent contact
+with him.
+</p>
+
+<h2 id="conclusion">Conclusion</h2>
+
+<p>
+The Hassan Effect represents a humorous example of
+how social interaction can influence language habits.
+Although it is not a formally recognised linguistic
+or psychological condition, it illustrates how people
+can adopt the expressions and communication styles
+of those around them.
+</p>
+
+<p>
+Ultimately, the Hassan Effect serves as a reminder
+that language is contagious, and that spending enough
+time with the wrong English teacher may have
+unexpected consequences.
+</p>
+
+<footer>
+    This page is a fictional, humorous encyclopedia
+    article and is not an official Wikipedia entry.
+    <br><br>
+    Text is available under the Creative Commons
+    Attribution-ShareAlike License.
+</footer>
+
+</main>
+</div>
+
+</body>
+</html>
